@@ -317,6 +317,43 @@ section[id],header[id]{scroll-margin-top:84px}
 .flow b{color:var(--accent)}
 @media print{ .reveal{opacity:1!important;transform:none!important} .orb,#toTop,#progress{display:none} }
 @media (prefers-reduced-motion: reduce){ .orb{display:none} .sec-head h2::after{transform:scaleX(1)} }
+
+/* ===== Proyek dinamis dari GitHub ===== */
+.gh-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-6px 0 18px}
+.gh-status{color:var(--muted);font-size:14px;font-weight:600}
+.gh-status .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+.gh-refresh{margin-left:auto;font-family:inherit;font-weight:800;font-size:13.5px;min-height:40px;padding:8px 15px;
+  border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.gh-refresh:hover{border-color:var(--accent)}
+.gh-refresh[disabled]{opacity:.55;cursor:wait}
+.filters button .cnt{opacity:.75;font-weight:700;margin-left:5px}
+.proj-visual{position:relative}
+.proj-mono{font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1;color:#e8f7ee;
+  text-shadow:0 18px 34px rgba(0,0,0,.5);transition:transform .5s ease}
+.proj:hover .proj-mono{transform:rotateX(7deg) rotateY(-7deg) translateY(-4px) scale(1.05)}
+.proj-visual .vis-lang{position:absolute;left:16px;bottom:14px;font-family:"JetBrains Mono",monospace;
+  font-size:12px;font-weight:700;color:#cfe6d8;background:rgba(9,15,23,.55);border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;padding:5px 11px}
+.proj-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13px;font-weight:600}
+.proj-meta .rel{color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:3px 10px;font-weight:800}
+.proj-meta .web{color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800}
+.proj-links{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.proj-links a{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:42px;
+  padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:14px}
+.proj-links a:hover{border-color:var(--accent)}
+.proj-links a.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.gh-msg{grid-column:1/-1;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+  padding:34px 26px;text-align:center;color:var(--muted)}
+.gh-msg h3{color:var(--ink);margin:0 0 8px;font-size:20px}
+.gh-msg p{margin:0 auto 18px;max-width:34em}
+.gh-msg .btns{justify-content:center}
+.skel{grid-column:span 1;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.skel .sk-vis{height:190px;background:linear-gradient(110deg,var(--card2) 40%,color-mix(in srgb,var(--accent) 14%,var(--card2)) 50%,var(--card2) 60%);
+  background-size:220% 100%;animation:shimmer 1.4s linear infinite}
+.skel .sk-line{height:15px;border-radius:8px;background:var(--card2);margin:18px 22px 0}
+.skel .sk-line.short{width:45%;margin-bottom:24px}
+@keyframes shimmer{to{background-position:-220% 0}}
+@media (prefers-reduced-motion: reduce){ .skel .sk-vis{animation:none} .proj-mono{transition:none} }
 </style>
 </head>
 <body>
@@ -433,83 +470,20 @@ section[id],header[id]{scroll-margin-top:84px}
 <section id="proyek" style="background:var(--bg2);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Contoh proyek</h2>
-      <p>Produk yang sudah dibangun dan dirilis. Klik tautannya untuk melihat langsung — sebagian rilisnya bisa diunduh dari GitHub.</p>
+      <h2>Proyek dari GitHub</h2>
+      <p>Daftar ini tersinkron langsung dari repo publik GitHub <strong>@asdania77-oss</strong> setiap halaman dibuka — proyek baru otomatis tampil, proyek yang sudah dihapus otomatis hilang.</p>
+    </div>
+    <div class="gh-bar">
+      <span class="gh-status" id="ghStatus" role="status" aria-live="polite"><span class="live-dot" aria-hidden="true"></span>Mengambil daftar proyek terbaru dari GitHub…</span>
+      <button class="gh-refresh" id="ghRefresh" type="button">↻ Perbarui</button>
     </div>
     <div class="filters" role="group" aria-label="Saring proyek">
-      <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
-      <button type="button" data-filter="android" aria-pressed="false">Android</button>
-      <button type="button" data-filter="desktop" aria-pressed="false">Desktop &amp; Web</button>
-      <button type="button" data-filter="live" aria-pressed="false">Live Streaming</button>
+      <button type="button" data-filter="semua" aria-pressed="true">Semua<span class="cnt" data-cnt="semua"></span></button>
+      <button type="button" data-filter="rilis" aria-pressed="false">Ada rilis<span class="cnt" data-cnt="rilis"></span></button>
+      <button type="button" data-filter="website" aria-pressed="false">Website<span class="cnt" data-cnt="website"></span></button>
     </div>
-    <div class="projects" id="projectGrid">
-
-      <article class="proj" data-cat="desktop live">
-        <div class="proj-visual" aria-hidden="true">
-          <svg width="300" height="150" viewBox="0 0 300 150"><rect x="10" y="10" width="280" height="130" rx="12" fill="#0f1c2b" stroke="#2b4258"/><rect x="10" y="10" width="64" height="130" rx="12" fill="#132638"/><circle cx="42" cy="36" r="11" fill="#22c55e"/><rect x="24" y="60" width="36" height="7" rx="3.5" fill="#33506e"/><rect x="24" y="76" width="36" height="7" rx="3.5" fill="#33506e"/><rect x="24" y="92" width="36" height="7" rx="3.5" fill="#33506e"/><rect x="88" y="26" width="84" height="44" rx="9" fill="#16301f" stroke="#22c55e"/><rect x="182" y="26" width="84" height="44" rx="9" fill="#132638"/><rect x="88" y="82" width="84" height="44" rx="9" fill="#132638"/><rect x="182" y="82" width="84" height="44" rx="9" fill="#2b2110" stroke="#fbbf24"/><text x="100" y="52" fill="#4ade80" font-family="monospace" font-size="15" font-weight="bold">50 kredit</text><text x="194" y="52" fill="#7dd3fc" font-family="monospace" font-size="13">antrean</text><text x="100" y="108" fill="#8fa5bd" font-family="monospace" font-size="13">profil</text><text x="194" y="108" fill="#fcd34d" font-family="monospace" font-size="13">galeri</text></svg>
-        </div>
-        <div class="proj-body">
-          <div class="proj-top"><h3>SCOOBY FLOW</h3><span class="kind">Web · Live di GitHub Pages</span></div>
-          <p>Dashboard pengelolaan akun Google Flow untuk kreator video AI: profil akun, kredit harian, antrean prompt, dan galeri hasil — semua dalam satu halaman.</p>
-          <ul>
-            <li>Profil akun tanpa menyimpan kata sandi</li>
-            <li>Kredit harian 50 per akun + pilihan auto-rotate</li>
-            <li>Antrean prompt video/gambar dan galeri catatan hasil</li>
-          </ul>
-          <div class="proj-link"><a href="https://asdania77-oss.github.io/scooby-flow/" target="_blank" rel="noopener">Buka SCOOBY FLOW ↗</a></div>
-        </div>
-      </article>
-
-      <article class="proj" data-cat="android live">
-        <div class="proj-visual" aria-hidden="true">
-          <svg width="300" height="150" viewBox="0 0 300 150"><rect x="105" y="6" width="90" height="138" rx="14" fill="#0f1c2b" stroke="#2b4258"/><rect x="115" y="20" width="70" height="52" rx="8" fill="#16301f" stroke="#22c55e"/><rect x="115" y="78" width="33" height="42" rx="8" fill="#132638"/><rect x="152" y="78" width="33" height="42" rx="8" fill="#132638"/><circle cx="150" cy="42" r="11" fill="#22c55e"/><circle cx="131" cy="95" r="7" fill="#38bdf8"/><circle cx="168" cy="95" r="7" fill="#fbbf24"/><rect x="128" y="130" width="44" height="5" rx="2.5" fill="#33506e"/><text x="196" y="52" fill="#f87171" font-family="monospace" font-size="13" font-weight="bold">● LIVE</text></svg>
-        </div>
-        <div class="proj-body">
-          <div class="proj-top"><h3>MEMEW LIVE</h3><span class="kind">Android Native</span></div>
-          <p>Aplikasi live streaming Android native yang tersambung langsung ke server utama — host dan penonton masuk dalam grid video yang rapi, dengan panel pengelolaan dan notifikasi update di halaman utama.</p>
-          <ul>
-            <li>Live streaming dengan grid peserta berdampingan</li>
-            <li>Notifikasi update: klik langsung unduh &amp; install</li>
-            <li>Ringan, bersih, stabil, mobile-first</li>
-          </ul>
-          <div class="proj-link"><a href="https://github.com/asdania77-oss/memew-live" target="_blank" rel="noopener">Lihat rilis di GitHub ↗</a></div>
-        </div>
-      </article>
-
-      <article class="proj" data-cat="android desktop live">
-        <div class="proj-visual" aria-hidden="true">
-          <svg width="300" height="150" viewBox="0 0 300 150"><rect x="26" y="34" width="52" height="96" rx="10" fill="#0f1c2b" stroke="#38bdf8"/><rect x="34" y="46" width="36" height="58" rx="6" fill="#12314a"/><path d="M88 82h44" stroke="#22c55e" stroke-width="3" stroke-dasharray="6 6"/><path d="M126 74l10 8-10 8" fill="none" stroke="#22c55e" stroke-width="3"/><rect x="146" y="24" width="128" height="92" rx="10" fill="#0f1c2b" stroke="#2b4258"/><rect x="186" y="34" width="48" height="72" rx="6" fill="#16301f" stroke="#22c55e"/><path d="M196 126h28M210 116v10" stroke="#33506e" stroke-width="4" stroke-linecap="round"/></svg>
-        </div>
-        <div class="proj-body">
-          <div class="proj-top"><h3>DWD Screen Mirror</h3><span class="kind">Android + Desktop Windows</span></div>
-          <p>Proyeksi layar HP ke laptop lewat USB, Wi-Fi, atau hotspot. Jendela pop-out terpisah mengikuti aspek layar HP, panel GUI langsung muncul — tanpa ribet terminal.</p>
-          <ul>
-            <li>Mode USB cukup PIN, tanpa alamat laptop</li>
-            <li>Super ringan dan lancar</li>
-            <li>ADB otomatis mati saat aplikasi laptop ditutup</li>
-          </ul>
-          <div class="proj-link"><a href="https://github.com/asdania77-oss/screen-mirror" target="_blank" rel="noopener">Lihat rilis di GitHub ↗</a></div>
-        </div>
-      </article>
-
-      <article class="proj" data-cat="android">
-        <div class="proj-visual" aria-hidden="true">
-          <svg width="300" height="150" viewBox="0 0 300 150"><rect x="105" y="6" width="90" height="138" rx="14" fill="#0f1c2b" stroke="#2b4258"/><rect x="115" y="18" width="70" height="20" rx="10" fill="#132638"/><circle cx="126" cy="28" r="4" fill="#8fa5bd"/><rect x="136" y="25" width="34" height="6" rx="3" fill="#33506e"/><rect x="115" y="48" width="70" height="44" rx="8" fill="#16301f"/><path d="M138 60l24 10-24 10z" fill="#22c55e"/><rect x="115" y="100" width="70" height="7" rx="3.5" fill="#33506e"/><rect x="115" y="113" width="46" height="7" rx="3.5" fill="#33506e"/><text x="200" y="66" fill="#4ade80" font-family="monospace" font-size="12">adblock</text><text x="200" y="84" fill="#7dd3fc" font-family="monospace" font-size="12">Rust core</text></svg>
-        </div>
-        <div class="proj-body">
-          <div class="proj-top"><h3>Rust Browser Android</h3><span class="kind">Android · Inti Rust</span></div>
-          <p>Browser Android dengan inti adblock dan logika Rust asli (JNI/NDK), antarmuka Kotlin native, dan pilihan mesin pencari. Kredit pembuat: Duha / Scooby Doo.</p>
-          <ul>
-            <li>Blokir iklan dari inti Rust</li>
-            <li>Pilihan mesin pencari, termasuk tanpa sensor</li>
-            <li>Cek update rilis otomatis tiap aplikasi dibuka</li>
-          </ul>
-          <div class="proj-link"><a href="https://github.com/asdania77-oss/rust-browser-android" target="_blank" rel="noopener">Lihat rilis di GitHub ↗</a></div>
-        </div>
-      </article>
-
-    </div>
-    <p class="note">Juga pernah dibangun: aplikasi Kasir DWD untuk warung/toko, tool live TikTok untuk desktop, dan editor video web SCOOBY EDIT. Detailnya bisa ditanyakan lewat chat.</p>
+    <div class="projects" id="projectGrid" aria-live="polite"></div>
+    <p class="note">Sumber: GitHub API publik <a href="https://github.com/asdania77-oss" target="_blank" rel="noopener" style="font-weight:800;color:var(--accent)">github.com/asdania77-oss</a>. Repo portfolio ini sendiri tidak ditampilkan sebagai proyek.</p>
   </div>
 </section>
 
@@ -641,21 +615,266 @@ section[id],header[id]{scroll-margin-top:84px}
 <div class="toast" id="toast" role="status" aria-live="polite">Teks brief tersalin</div>
 
 <script>
-// Saring proyek
-var filterBtns = document.querySelectorAll('.filters button');
-var projects = document.querySelectorAll('.proj');
-filterBtns.forEach(function(btn){
-  btn.addEventListener('click', function(){
-    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
-    btn.setAttribute('aria-pressed','true');
-    var f = btn.getAttribute('data-filter');
-    projects.forEach(function(p){
-      var cats = (p.getAttribute('data-cat') || '').split(' ');
-      p.hidden = !(f === 'semua' || cats.indexOf(f) !== -1);
-      if (!p.hidden) { p.classList.add('in'); p.style.transitionDelay = '0ms'; }
-    });
+// ===== Proyek auto-update dari GitHub =====
+// Daftar proyek diambil langsung dari GitHub API publik setiap halaman dibuka:
+// repo baru otomatis tampil, repo yang sudah dihapus otomatis tidak tampil.
+var GH_USER = 'asdania77-oss';
+var GH_EXCLUDE = { 'portfolio': true }; // hanya portfolio ini sendiri yang tidak ditampilkan
+var GH_NAMES = {
+  'memew-live': 'MEMEW LIVE',
+  'screen-mirror': 'DWD Screen Mirror',
+  'rust-browser-android': 'Rust Browser Android',
+  'scooby-edit': 'SCOOBY EDIT',
+  'scooby-edit-web': 'SCOOBY EDIT Web',
+  'scooby-store': 'SCOOBY STORE',
+  'scooby-equalizer': 'Scooby Equalizer',
+  'scooby-launcher': 'Scooby Launcher',
+  'scooby-leads': 'Scooby Leads',
+  'scooby-notes': 'Scooby Notes'
+};
+var GH_DESC = {
+  'memew-live': 'Aplikasi live streaming Android native yang tersambung langsung ke server utama — host dan penonton masuk dalam grid video yang rapi, dengan notifikasi update di halaman utama: klik langsung unduh & install.',
+  'screen-mirror': 'Proyeksi layar HP ke laptop lewat USB, Wi-Fi, atau hotspot. Jendela pop-out mengikuti aspek layar HP, mode USB cukup PIN, dan panel GUI langsung muncul tanpa terminal.',
+  'rust-browser-android': 'Browser Android dengan inti adblock dan logika Rust asli (JNI/NDK), antarmuka Kotlin native, pilihan mesin pencari, dan cek update rilis otomatis. Kredit pembuat: Duha / Scooby Doo.',
+  'scooby-edit': 'Aplikasi edit video Android SCOOBY EDIT oleh Duha / DWDA — rilis terbarunya bisa diunduh dari GitHub.',
+  'scooby-store': 'SCOOBY STORE — toko web aplikasi Android oleh Duha / DWDA.',
+  'scooby-equalizer': 'Scooby Equalizer oleh Duha / DWDA.'
+};
+var ghGrid = document.getElementById('projectGrid');
+var ghStatus = document.getElementById('ghStatus');
+var ghRefresh = document.getElementById('ghRefresh');
+var ghFilter = 'semua';
+var ghLoading = false;
+
+function ghPrettyName(name) {
+  if (GH_NAMES[name]) return GH_NAMES[name];
+  return name.replace(/[-_]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+}
+function ghMonogram(name) {
+  var parts = name.replace(/[-_]+/g, ' ').trim().split(' ');
+  var mono = (parts[0] || 'D').charAt(0);
+  if (parts[1]) mono += parts[1].charAt(0);
+  return mono.toUpperCase();
+}
+function ghHue(name) {
+  var h = 0;
+  for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+  return 120 + (h % 140); // tetap di keluarga hijau-biru brand
+}
+function ghDate(iso) {
+  try {
+    return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
+  } catch (e) { return ''; }
+}
+function ghEl(tag, cls, text) {
+  var el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+}
+function ghLink(href, text, cls) {
+  var a = ghEl('a', cls || '', text);
+  a.href = href; a.target = '_blank'; a.rel = 'noopener';
+  return a;
+}
+function ghAttachTilt(card) {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  card.classList.add('tilt');
+  card.addEventListener('pointermove', function (ev) {
+    var r = card.getBoundingClientRect();
+    var px = (ev.clientX - r.left) / r.width;
+    var py = (ev.clientY - r.top) / r.height;
+    card.style.setProperty('--mx', (px * 100) + '%');
+    card.style.setProperty('--my', (py * 100) + '%');
+    card.style.transform = 'perspective(900px) rotateX(' + ((0.5 - py) * 7) + 'deg) rotateY(' + ((px - 0.5) * 9) + 'deg) translateY(-4px)';
+  });
+  card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+}
+function ghApplyFilter() {
+  document.querySelectorAll('#projectGrid .proj').forEach(function (p) {
+    var cats = (p.getAttribute('data-cat') || '').split(' ');
+    p.hidden = !(ghFilter === 'semua' || cats.indexOf(ghFilter) !== -1);
+  });
+  var counts = { semua: 0, rilis: 0, website: 0 };
+  document.querySelectorAll('#projectGrid .proj').forEach(function (p) {
+    counts.semua++;
+    var cats = (p.getAttribute('data-cat') || '').split(' ');
+    if (cats.indexOf('rilis') !== -1) counts.rilis++;
+    if (cats.indexOf('website') !== -1) counts.website++;
+  });
+  document.querySelectorAll('[data-cnt]').forEach(function (el) {
+    var n = counts[el.getAttribute('data-cnt')];
+    el.textContent = n ? '(' + n + ')' : '';
+  });
+}
+document.querySelectorAll('.filters button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.filters button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+    ghFilter = btn.getAttribute('data-filter');
+    ghApplyFilter();
   });
 });
+
+function ghSkeleton() {
+  ghGrid.innerHTML = '';
+  for (var i = 0; i < 4; i++) {
+    var sk = ghEl('div', 'skel');
+    sk.setAttribute('aria-hidden', 'true');
+    sk.appendChild(ghEl('div', 'sk-vis'));
+    sk.appendChild(ghEl('div', 'sk-line'));
+    sk.appendChild(ghEl('div', 'sk-line short'));
+    ghGrid.appendChild(sk);
+  }
+}
+function ghMessage(title, body, showRetry) {
+  ghGrid.innerHTML = '';
+  var box = ghEl('div', 'gh-msg');
+  box.appendChild(ghEl('h3', '', title));
+  box.appendChild(ghEl('p', '', body));
+  var btns = ghEl('div', 'btns');
+  btns.appendChild(ghLink('https://github.com/' + GH_USER, 'Lihat GitHub @' + GH_USER + ' ↗', 'btn primary'));
+  if (showRetry) {
+    var retry = ghEl('button', 'btn', 'Coba lagi');
+    retry.type = 'button';
+    retry.addEventListener('click', ghLoad);
+    btns.appendChild(retry);
+  }
+  box.appendChild(btns);
+  ghGrid.appendChild(box);
+  ghApplyFilter();
+}
+
+function ghCard(repo) {
+  var cats = [];
+  var website = '';
+  if (repo.homepage && /^https?:\/\//i.test(repo.homepage)) website = repo.homepage;
+  else if (repo.has_pages) website = 'https://' + GH_USER + '.github.io/' + repo.name + '/';
+  if (website) cats.push('website');
+
+  var card = ghEl('article', 'proj reveal in');
+  card.setAttribute('data-cat', cats.join(' '));
+  card.setAttribute('data-repo', repo.name);
+
+  var hue = ghHue(repo.name);
+  var visual = ghEl('div', 'proj-visual');
+  visual.setAttribute('aria-hidden', 'true');
+  visual.style.background = 'linear-gradient(140deg, hsl(' + hue + ' 45% 14%), hsl(' + ((hue + 55) % 360) + ' 50% 10%))';
+  visual.appendChild(ghEl('span', 'proj-mono', ghMonogram(repo.name)));
+  if (repo.language) visual.appendChild(ghEl('span', 'vis-lang', repo.language));
+  card.appendChild(visual);
+
+  var body = ghEl('div', 'proj-body');
+  var top = ghEl('div', 'proj-top');
+  top.appendChild(ghEl('h3', '', ghPrettyName(repo.name)));
+  top.appendChild(ghEl('span', 'kind', website ? 'Website · GitHub' : 'GitHub'));
+  body.appendChild(top);
+
+  var desc = GH_DESC[repo.name] || repo.description ||
+    'Proyek publik Duha / DWDA di GitHub — buka reponya untuk melihat detail, kode, dan rilis terbarunya.';
+  body.appendChild(ghEl('p', '', desc));
+
+  var meta = ghEl('div', 'proj-meta');
+  if (repo.language) meta.appendChild(ghEl('span', '', 'Bahasa: ' + repo.language));
+  var updated = ghDate(repo.pushed_at || repo.updated_at);
+  if (updated) meta.appendChild(ghEl('span', '', 'Diperbarui ' + updated));
+  if (repo.archived) meta.appendChild(ghEl('span', 'web', 'Arsip'));
+  if (website) meta.appendChild(ghEl('span', 'web', 'Ada website'));
+  body.appendChild(meta);
+
+  var links = ghEl('div', 'proj-links');
+  if (website) links.appendChild(ghLink(website, 'Buka website ↗', 'main'));
+  links.appendChild(ghLink(repo.html_url, 'Repo GitHub ↗', website ? '' : 'main'));
+  body.appendChild(links);
+
+  card.appendChild(body);
+  ghAttachTilt(card);
+  return card;
+}
+
+function ghLoadRelease(repo, card) {
+  return fetch('https://api.github.com/repos/' + GH_USER + '/' + encodeURIComponent(repo.name) + '/releases/latest',
+    { headers: { 'Accept': 'application/vnd.github+json' }, cache: 'no-store' })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.html_url) return;
+      var cats = (card.getAttribute('data-cat') || '').split(' ').filter(Boolean);
+      if (cats.indexOf('rilis') === -1) cats.push('rilis');
+      card.setAttribute('data-cat', cats.join(' '));
+      var meta = card.querySelector('.proj-meta');
+      if (meta) {
+        var badge = ghEl('span', 'rel', 'Rilis ' + (rel.tag_name || 'terbaru'));
+        meta.insertBefore(badge, meta.firstChild);
+      }
+      var links = card.querySelector('.proj-links');
+      if (links) {
+        var a = ghLink(rel.html_url, 'Unduh rilis ' + (rel.tag_name || 'terbaru') + ' ↗', 'main');
+        links.insertBefore(a, links.firstChild);
+        // tombol utama cukup satu: turunkan gaya tombol lain
+        Array.prototype.forEach.call(links.querySelectorAll('a'), function (x, i) {
+          if (i > 0) x.classList.remove('main');
+        });
+      }
+      ghApplyFilter();
+    })
+    .catch(function () { /* rilis tidak terbaca: kartu repo tetap tampil */ });
+}
+
+function ghLoad() {
+  if (ghLoading) return;
+  ghLoading = true;
+  ghRefresh.disabled = true;
+  ghStatus.innerHTML = '';
+  var dot = ghEl('span', 'live-dot'); dot.setAttribute('aria-hidden', 'true');
+  ghStatus.appendChild(dot);
+  ghStatus.appendChild(document.createTextNode('Mengambil daftar proyek terbaru dari GitHub…'));
+  ghSkeleton();
+
+  fetch('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=updated',
+    { headers: { 'Accept': 'application/vnd.github+json' }, cache: 'no-store' })
+    .then(function (res) {
+      if (!res.ok) throw new Error('GitHub API ' + res.status);
+      return res.json();
+    })
+    .then(function (repos) {
+      var list = (Array.isArray(repos) ? repos : []).filter(function (r) {
+        return r && r.name && !r.fork && !GH_EXCLUDE[r.name.toLowerCase()];
+      });
+      ghGrid.innerHTML = '';
+      if (!list.length) {
+        ghStatus.textContent = 'Belum ada proyek publik yang ditampilkan.';
+        ghMessage('Belum ada proyek publik',
+          'Saat ini belum ada repo publik selain portfolio ini. Proyek baru yang ditambah ke GitHub akan otomatis tampil di sini.', false);
+        return;
+      }
+      var cards = list.map(function (repo) {
+        var card = ghCard(repo);
+        ghGrid.appendChild(card);
+        return { repo: repo, card: card };
+      });
+      ghApplyFilter();
+      var now = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' }).format(new Date());
+      ghStatus.innerHTML = '';
+      var d2 = ghEl('span', 'live-dot'); d2.setAttribute('aria-hidden', 'true');
+      ghStatus.appendChild(d2);
+      ghStatus.appendChild(document.createTextNode(
+        list.length + ' proyek publik dari GitHub @' + GH_USER + ' · disinkronkan pukul ' + now));
+      // Cek rilis terbaru tiap repo; yang tidak punya rilis (404) dilewati.
+      return Promise.all(cards.map(function (c) { return ghLoadRelease(c.repo, c.card); }));
+    })
+    .catch(function () {
+      ghStatus.textContent = 'Daftar proyek belum bisa diambil dari GitHub.';
+      ghMessage('GitHub sedang tidak bisa dihubungi',
+        'Daftar proyek terbaru belum bisa dimuat (koneksi atau batas API GitHub). Supaya tidak menampilkan proyek lama yang mungkin sudah terhapus, daftarnya dikosongkan dulu — lihat langsung di GitHub atau coba lagi sebentar lagi.', true);
+    })
+    .then(function () {
+      ghLoading = false;
+      ghRefresh.disabled = false;
+    });
+}
+ghRefresh.addEventListener('click', ghLoad);
+ghLoad();
 
 // Penyusun brief
 var jenis = document.getElementById('f-jenis');
@@ -801,7 +1020,7 @@ if (!reduced) {
   var stageEl = document.getElementById('stage3d');
   var chips = document.querySelectorAll('.chip');
   var orbs = document.querySelectorAll('.orb');
-  var projVisuals = document.querySelectorAll('.proj');
+  
   var svcIcons = document.querySelectorAll('.svc .ic');
   var stepEls = document.querySelectorAll('.steps li');
   var marqueeEl = document.querySelector('.marquee');
@@ -823,7 +1042,7 @@ if (!reduced) {
       var dir = i % 2 === 0 ? -1 : 1;
       orb.style.transform = 'translateY(' + (y * 0.06 * dir) + 'px) translateX(' + (Math.sin(y / 700 + i) * 26) + 'px)';
     });
-    projVisuals.forEach(function(card){
+    document.querySelectorAll('.proj').forEach(function(card){
       var r = card.getBoundingClientRect();
       if (r.bottom < -80 || r.top > vh + 80) return;
       var off = (r.top + r.height / 2 - vh / 2) / vh;
@@ -959,7 +1178,7 @@ function initScene(){
     ctx.fillText('D', 59, 61); ctx.textAlign = 'left';
     [110, 150, 190].forEach(function(y){ ctx.fillStyle = '#2b4258'; rr(ctx, 24, y, 70, 14, 7); ctx.fill(); });
     ctx.fillStyle = '#e8f1fa'; ctx.font = '800 30px sans-serif'; ctx.fillText('Dashboard', 146, 58);
-    var cards = [['#22c55e', '50 kredit'], ['#38bdf8', 'Antrean'], ['#fbbf24', 'Galeri'], ['#f87171', '● LIVE']];
+    var cards = [['#22c55e', 'Kasir POS'], ['#38bdf8', 'Android'], ['#fbbf24', 'E-Commerce'], ['#f87171', '● LIVE']];
     cards.forEach(function(cd, i){
       var x = 146 + (i % 2) * 196, y = 84 + Math.floor(i / 2) * 128;
       ctx.fillStyle = 'rgba(255,255,255,0.06)'; rr(ctx, x, y, 176, 106, 16); ctx.fill();
