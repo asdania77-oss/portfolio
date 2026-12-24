@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Duha / DWDA — jasa pembuatan aplikasi Android native, desktop Windows, kasir POS UMKM, dan tool live streaming. Komunikasi chat tertulis, tanpa on-cam.">
+<link rel="icon" href="data:,">
+<title>Duha / DWDA — Aplikasi Android &amp; Desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f14; --bg2:#10161f; --card:#141c28; --card2:#182231;
+  --ink:#eef3f8; --muted:#9fb0c3; --line:#243144;
+  --accent:#22c55e; --accent-ink:#052e16; --accent2:#38bdf8; --amber:#fbbf24;
+  --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f4f7fa; --bg2:#eaf0f6; --card:#ffffff; --card2:#f0f5fa;
+    --ink:#101826; --muted:#52657c; --line:#d7e1ec; --accent:#16a34a; --accent2:#0284c7;
+    --shadow:0 18px 44px rgba(15,35,60,.12); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;min-height:62px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px;text-decoration:none}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-weight:800;font-size:15px;flex:none;overflow:hidden}
+.mark img{width:100%;height:100%;object-fit:cover;display:block}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:11.5px;line-height:1.2}
+.nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;
+  padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--ink);background:var(--card)}
+@media(max-width:680px){ .nav-links a:not(.cta-nav){display:none} }
+.cta-nav{background:var(--accent)!important;color:var(--accent-ink)!important}
+
+/* hero */
+.hero{padding:56px 0 44px;background:
+  radial-gradient(700px 380px at 85% -10%, color-mix(in srgb,var(--accent2) 22%,transparent), transparent 65%),
+  radial-gradient(600px 340px at 0% 0%, color-mix(in srgb,var(--accent) 18%,transparent), transparent 60%),
+  linear-gradient(var(--bg),var(--bg2))}
+.hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:36px;align-items:center}
+@media(max-width:860px){ .hero-grid{grid-template-columns:1fr} .hero{padding:38px 0 34px} }
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);
+  border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.5px}
+h1 .hl{color:var(--accent)}
+.lead{color:var(--muted);font-size:clamp(16px,2.4vw,19px);max-width:36em;margin:0 0 24px}
+.profile-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.profile-photo{width:72px;height:72px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:24px;border:3px solid var(--card);box-shadow:var(--shadow)}
+.profile-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-meta{min-width:0}
+.profile-meta strong{display:block;font-size:18px;line-height:1.3}
+.profile-meta a{color:var(--accent);font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:32px;word-break:break-all}
+.profile-meta a:hover{text-decoration:underline}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;
+  padding:13px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  min-height:48px;cursor:pointer;font-family:inherit;transition:transform .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hero-points{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;padding:0;list-style:none}
+.hero-points li{font-size:13.5px;font-weight:700;color:var(--muted);border:1px dashed var(--line);
+  border-radius:999px;padding:7px 12px;background:color-mix(in srgb,var(--card) 70%,transparent)}
+
+/* terminal card */
+.term{background:#0d141f;color:#dbe7f3;border:1px solid #243144;border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #243144;background:#111a28}
+.term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term-bar span{margin-left:8px;font-size:12.5px;color:#8fa5bd}
+.term pre{margin:0;padding:18px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.term .g{color:#4ade80}.term .b{color:#7dd3fc}.term .y{color:#fcd34d}.term .m{color:#8fa5bd}
+
+section{padding:52px 0}
+.sec-head{max-width:44em;margin-bottom:26px}
+.sec-head h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px;letter-spacing:-.3px}
+.sec-head p{color:var(--muted);margin:0}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:720px){ .svc{grid-template-columns:1fr} }
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.svc .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;
+  background:color-mix(in srgb,var(--accent) 16%,var(--card));color:var(--accent)}
+.svc h3{margin:0 0 7px;font-size:19px}
+.svc p{margin:0 0 13px;color:var(--muted);font-size:15px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.tags li{font-size:12.5px;font-weight:700;background:var(--card2);border:1px solid var(--line);
+  border-radius:999px;padding:5px 10px;color:var(--muted)}
+
+/* projects */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{font-family:inherit;font-weight:800;font-size:14px;min-height:42px;padding:9px 17px;
+  border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){ .projects{grid-template-columns:1fr} }
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.proj[hidden]{display:none}
+.proj-visual{background:linear-gradient(140deg,#12202e,#0d2b1d);padding:22px;display:grid;place-items:center;min-height:190px}
+.proj-visual svg{max-width:100%;height:auto}
+.proj-body{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.proj-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.proj h3{margin:0;font-size:20px}
+.kind{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--accent2);
+  border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+.proj p{margin:0;color:var(--muted);font-size:15px}
+.proj ul{margin:2px 0 0;padding-left:19px;color:var(--muted);font-size:14.5px}
+.proj ul li{margin:3px 0}
+.proj-link{margin-top:auto;padding-top:12px}
+.proj-link a{font-weight:800;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;
+  min-height:40px;gap:6px}
+.proj-link a:hover{text-decoration:underline}
+
+/* process + standards */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0;list-style:none;counter-reset:step}
+@media(max-width:900px){ .steps{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:520px){ .steps{grid-template-columns:1fr} }
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.steps .n{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--accent);font-size:14px}
+.steps h3{margin:8px 0 6px;font-size:17px}
+.steps p{margin:0;color:var(--muted);font-size:14.5px}
+.std{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){ .std{grid-template-columns:1fr} }
+.std article{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--bg2)}
+.std h3{margin:0 0 7px;font-size:17px}
+.std p{margin:0;color:var(--muted);font-size:14.5px}
+.std .big{font-size:30px;font-weight:800;color:var(--accent);line-height:1.1}
+
+/* brief builder */
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){ .brief{grid-template-columns:1fr} }
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.panel h3{margin:0 0 6px;font-size:19px}
+.panel .sub{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 7px}
+label:first-of-type{margin-top:0}
+select,textarea,input[type="text"]{width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+  background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.out{background:#0d141f;color:#dbe7f3;border-radius:14px;padding:17px;font-size:14.5px;
+  white-space:pre-wrap;word-break:break-word;min-height:150px;border:1px solid #243144}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:11px}
+summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px;display:flex;align-items:center}
+details p{color:var(--muted);margin:0 0 16px;font-size:15px}
+
+/* contact */
+.contact{background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 20%,var(--card)),var(--card));
+  border:1px solid var(--line);border-radius:22px;padding:34px;text-align:center}
+.contact h2{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}
+.contact p{color:var(--muted);max-width:38em;margin:0 auto 22px}
+.contact .btns{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px}
+.foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.foot nav2{margin-left:auto}
+.foot a{font-weight:700;text-decoration:none;padding:9px 6px;display:inline-flex;min-height:38px;align-items:center}
+.foot a:hover{color:var(--ink)}
+.foot-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;
+  padding:12px 19px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s ease;z-index:40;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Utama">
+  <div class="wrap nav-in">
+    <!-- Foto logo: ganti huruf D di .mark dengan <img src="assets/foto-duha.jpg" alt=""> begitu foto asli Duha diterima. -->
+    <a class="brand" href="#atas"><span class="mark" aria-hidden="true">D</span>
+      <span>Duha / DWDA<small>Aplikasi Android &amp; Desktop</small></span></a>
+    <div class="nav-links">
+      <a href="#layanan">Layanan</a><a href="#proyek">Proyek</a>
+      <a href="#cara-kerja">Cara Kerja</a><a href="#standar">Standar</a>
+      <a class="cta-nav" href="#kontak">Hubungi</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="atas">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="profile-row">
+        <!-- Tempat foto profil Duha: ganti inisial di bawah dengan
+             <img src="assets/foto-duha.jpg" alt="Foto Duha">
+             begitu foto asli pengguna diterima. -->
+        <div class="profile-photo" aria-label="Tempat foto profil Duha"><span aria-hidden="true">D</span></div>
+        <div class="profile-meta">
+          <strong>Duha / DWDA</strong>
+          <a href="https://www.tiktok.com/@scooby_doo.26" target="_blank" rel="noopener">TikTok · @scooby_doo.26</a>
+        </div>
+      </div>
+      <span class="badge"><span class="dot" aria-hidden="true"></span> Terbuka untuk proyek baru — Lombok Timur, Indonesia</span>
+      <h1>Aplikasi sesuai kebutuhanmu, <span class="hl">dibangun sampai jadi.</span></h1>
+      <p class="lead">Saya <strong>Duha (DWDA)</strong> — developer aplikasi <strong>Android native</strong> dan
+      <strong>desktop Windows</strong>. Kasir POS untuk UMKM, tool live streaming, sampai aplikasi khusus
+      sesuai alur kerja usahamu. Semua komunikasi lewat chat tertulis, tanpa on-cam.</p>
+      <div class="btns">
+        <a class="btn primary" href="#brief">Ceritakan kebutuhanmu</a>
+        <a class="btn" href="#proyek">Lihat contoh proyek</a>
+      </div>
+      <ul class="hero-points">
+        <li>Chat tertulis, tanpa on-cam</li>
+        <li>Revisi minor 2×</li>
+        <li>Support bug 30 hari</li>
+        <li>Android &amp; Windows</li>
+      </ul>
+    </div>
+    <div class="term" aria-label="Ringkasan layanan">
+      <div class="term-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#4ade80"></i><span class="mono">duha@dwda — layanan</span></div>
+      <pre><span class="m">$</span> <span class="g">duha</span> --layanan
+<span class="b">android</span>   native, ringan, siap install
+<span class="b">desktop</span>   Windows, installer lengkap
+<span class="b">kasir</span>     POS UMKM, stok &amp; laporan
+<span class="b">live</span>      tool streaming &amp; overlay
+
+<span class="m">$</span> <span class="g">duha</span> --cara-kerja
+komunikasi  <span class="y">chat tertulis</span>
+revisi      <span class="y">2× minor</span> dalam scope
+support     <span class="y">bug 30 hari</span> setelah serah terima</pre>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="layanan">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Layanan</h2>
+      <p>Empat bidang yang paling sering dikerjakan. Kebutuhan lain yang masih seputar Android dan desktop Windows bisa didiskusikan dulu lewat chat.</p>
+    </div>
+    <div class="svc">
+      <article>
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>Aplikasi Android Native</h3>
+        <p>Aplikasi Android sungguhan — bukan sekadar tampilan web — yang ringan, stabil, dan nyaman dipakai di HP kelas menengah sekalipun. Hasil akhir berupa APK siap install beserta panduan pemakaian.</p>
+        <ul class="tags"><li>APK siap install</li><li>Mobile-first</li><li>Ringan &amp; stabil</li><li>Update dalam aplikasi</li></ul>
+      </article>
+      <article>
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></div>
+        <h3>Aplikasi Desktop Windows</h3>
+        <p>Program desktop untuk operasional harian: pendamping aplikasi HP, panel kontrol, sampai tool khusus usaha. Dikirim sebagai installer lengkap supaya tinggal pasang dan pakai.</p>
+        <ul class="tags"><li>Installer lengkap</li><li>Panel GUI</li><li>Pendamping HP</li><li>Panduan pemakaian</li></ul>
+      </article>
+      <article>
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16l-1.5 9h-13z"/><path d="M4 7l-1-3H1.5M8 20a1.5 1.5 0 1 0 0-.01M17 20a1.5 1.5 0 1 0 0-.01"/></svg></div>
+        <h3>Kasir POS UMKM</h3>
+        <p>Aplikasi kasir untuk warung, toko, dan usaha kecil: transaksi cepat, stok barang, dan laporan penjualan yang rapi. Tampilan modern dengan tombol besar yang enak disentuh saat ramai.</p>
+        <ul class="tags"><li>Transaksi &amp; stok</li><li>Laporan penjualan</li><li>Login admin/karyawan</li><li>Untuk warung &amp; toko</li></ul>
+      </article>
+      <article>
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></div>
+        <h3>Tool Live Streaming</h3>
+        <p>Perangkat pendukung kreator live: aplikasi live dengan peserta dan grid video, proyeksi layar HP ke laptop, overlay, dan dashboard pengelolaan konten. Dirancang ringan supaya tidak memberatkan perangkat.</p>
+        <ul class="tags"><li>Live &amp; grid peserta</li><li>Screen mirror HP</li><li>Overlay</li><li>Ringan di laptop kentang</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="proyek" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Contoh proyek</h2>
+      <p>Produk yang sudah dibangun dan dirilis. Klik tautannya untuk melihat langsung — sebagian rilisnya bisa diunduh dari GitHub.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Saring proyek">
+      <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
+      <button type="button" data-filter="android" aria-pressed="false">Android</button>
+      <button type="button" data-filter="desktop" aria-pressed="false">Desktop &amp; Web</button>
+      <button type="button" data-filter="live" aria-pressed="false">Live Streaming</button>
+    </div>
+    <div class="projects" id="projectGrid">
+
+      <article class="proj" data-cat="desktop live">
+        <div class="proj-visual" aria-hidden="true">
+          <svg width="300" height="150" viewBox="0 0 300 150"><rect x="10" y="10" width="280" height="130" rx="12" fill="#0f1c2b" stroke="#2b4258"/><rect x="10" y="10" width="64" height="130" rx="12" fill="#132638"/><circle cx="42" cy="36" r="11" fill="#22c55e"/><rect x="24" y="60" width="36" height="7" rx="3.5" fill="#33506e"/><rect x="24" y="76" width="36" height="7" rx="3.5" fill="#33506e"/><rect x="24" y="92" width="36" height="7" rx="3.5" fill="#33506e"/><rect x="88" y="26" width="84" height="44" rx="9" fill="#16301f" stroke="#22c55e"/><rect x="182" y="26" width="84" height="44" rx="9" fill="#132638"/><rect x="88" y="82" width="84" height="44" rx="9" fill="#132638"/><rect x="182" y="82" width="84" height="44" rx="9" fill="#2b2110" stroke="#fbbf24"/><text x="100" y="52" fill="#4ade80" font-family="monospace" font-size="15" font-weight="bold">50 kredit</text><text x="194" y="52" fill="#7dd3fc" font-family="monospace" font-size="13">antrean</text><text x="100" y="108" fill="#8fa5bd" font-family="monospace" font-size="13">profil</text><text x="194" y="108" fill="#fcd34d" font-family="monospace" font-size="13">galeri</text></svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><h3>SCOOBY FLOW</h3><span class="kind">Web · Live di GitHub Pages</span></div>
+          <p>Dashboard pengelolaan akun Google Flow untuk kreator video AI: profil akun, kredit harian, antrean prompt, dan galeri hasil — semua dalam satu halaman.</p>
+          <ul>
+            <li>Profil akun tanpa menyimpan kata sandi</li>
+            <li>Kredit harian 50 per akun + pilihan auto-rotate</li>
+            <li>Antrean prompt video/gambar dan galeri catatan hasil</li>
+          </ul>
+          <div class="proj-link"><a href="https://asdania77-oss.github.io/scooby-flow/" target="_blank" rel="noopener">Buka SCOOBY FLOW ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="android live">
+        <div class="proj-visual" aria-hidden="true">
+          <svg width="300" height="150" viewBox="0 0 300 150"><rect x="105" y="6" width="90" height="138" rx="14" fill="#0f1c2b" stroke="#2b4258"/><rect x="115" y="20" width="70" height="52" rx="8" fill="#16301f" stroke="#22c55e"/><rect x="115" y="78" width="33" height="42" rx="8" fill="#132638"/><rect x="152" y="78" width="33" height="42" rx="8" fill="#132638"/><circle cx="150" cy="42" r="11" fill="#22c55e"/><circle cx="131" cy="95" r="7" fill="#38bdf8"/><circle cx="168" cy="95" r="7" fill="#fbbf24"/><rect x="128" y="130" width="44" height="5" rx="2.5" fill="#33506e"/><text x="196" y="52" fill="#f87171" font-family="monospace" font-size="13" font-weight="bold">● LIVE</text></svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><h3>MEMEW LIVE</h3><span class="kind">Android Native</span></div>
+          <p>Aplikasi live streaming Android native yang tersambung langsung ke server utama — host dan penonton masuk dalam grid video yang rapi, dengan panel pengelolaan dan notifikasi update di halaman utama.</p>
+          <ul>
+            <li>Live streaming dengan grid peserta berdampingan</li>
+            <li>Notifikasi update: klik langsung unduh &amp; install</li>
+            <li>Ringan, bersih, stabil, mobile-first</li>
+          </ul>
+          <div class="proj-link"><a href="https://github.com/asdania77-oss/memew-live" target="_blank" rel="noopener">Lihat rilis di GitHub ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="android desktop live">
+        <div class="proj-visual" aria-hidden="true">
+          <svg width="300" height="150" viewBox="0 0 300 150"><rect x="26" y="34" width="52" height="96" rx="10" fill="#0f1c2b" stroke="#38bdf8"/><rect x="34" y="46" width="36" height="58" rx="6" fill="#12314a"/><path d="M88 82h44" stroke="#22c55e" stroke-width="3" stroke-dasharray="6 6"/><path d="M126 74l10 8-10 8" fill="none" stroke="#22c55e" stroke-width="3"/><rect x="146" y="24" width="128" height="92" rx="10" fill="#0f1c2b" stroke="#2b4258"/><rect x="186" y="34" width="48" height="72" rx="6" fill="#16301f" stroke="#22c55e"/><path d="M196 126h28M210 116v10" stroke="#33506e" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><h3>DWD Screen Mirror</h3><span class="kind">Android + Desktop Windows</span></div>
+          <p>Proyeksi layar HP ke laptop lewat USB, Wi-Fi, atau hotspot. Jendela pop-out terpisah mengikuti aspek layar HP, panel GUI langsung muncul — tanpa ribet terminal.</p>
+          <ul>
+            <li>Mode USB cukup PIN, tanpa alamat laptop</li>
+            <li>Super ringan dan lancar</li>
+            <li>ADB otomatis mati saat aplikasi laptop ditutup</li>
+          </ul>
+          <div class="proj-link"><a href="https://github.com/asdania77-oss/screen-mirror" target="_blank" rel="noopener">Lihat rilis di GitHub ↗</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="android">
+        <div class="proj-visual" aria-hidden="true">
+          <svg width="300" height="150" viewBox="0 0 300 150"><rect x="105" y="6" width="90" height="138" rx="14" fill="#0f1c2b" stroke="#2b4258"/><rect x="115" y="18" width="70" height="20" rx="10" fill="#132638"/><circle cx="126" cy="28" r="4" fill="#8fa5bd"/><rect x="136" y="25" width="34" height="6" rx="3" fill="#33506e"/><rect x="115" y="48" width="70" height="44" rx="8" fill="#16301f"/><path d="M138 60l24 10-24 10z" fill="#22c55e"/><rect x="115" y="100" width="70" height="7" rx="3.5" fill="#33506e"/><rect x="115" y="113" width="46" height="7" rx="3.5" fill="#33506e"/><text x="200" y="66" fill="#4ade80" font-family="monospace" font-size="12">adblock</text><text x="200" y="84" fill="#7dd3fc" font-family="monospace" font-size="12">Rust core</text></svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><h3>Rust Browser Android</h3><span class="kind">Android · Inti Rust</span></div>
+          <p>Browser Android dengan inti adblock dan logika Rust asli (JNI/NDK), antarmuka Kotlin native, dan pilihan mesin pencari. Kredit pembuat: Duha / Scooby Doo.</p>
+          <ul>
+            <li>Blokir iklan dari inti Rust</li>
+            <li>Pilihan mesin pencari, termasuk tanpa sensor</li>
+            <li>Cek update rilis otomatis tiap aplikasi dibuka</li>
+          </ul>
+          <div class="proj-link"><a href="https://github.com/asdania77-oss/rust-browser-android" target="_blank" rel="noopener">Lihat rilis di GitHub ↗</a></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">Juga pernah dibangun: aplikasi Kasir DWD untuk warung/toko, tool live TikTok untuk desktop, dan editor video web SCOOBY EDIT. Detailnya bisa ditanyakan lewat chat.</p>
+  </div>
+</section>
+
+<section id="cara-kerja">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cara kerja</h2>
+      <p>Semua lewat chat tertulis — tidak ada meeting on-cam. Scope disepakati dulu di awal supaya hasil akhir jelas dan tidak melebar di tengah jalan.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Ceritakan kebutuhan</h3><p>Kirim brief lewat chat: aplikasi apa, untuk siapa, fitur wajibnya apa saja. Form di bawah bisa membantu menyusunnya.</p></li>
+      <li><span class="n">02</span><h3>Scope &amp; kesepakatan</h3><p>Fitur, batasan, dan jadwal dikunci tertulis sebelum pengerjaan dimulai. Harga dan deadline tidak dikunci sebelum scope jelas.</p></li>
+      <li><span class="n">03</span><h3>Pengerjaan &amp; uji</h3><p>Aplikasi dibangun lalu diuji di perangkat sungguhan pada jalur-jalur penting, bukan sekadar terlihat jadi.</p></li>
+      <li><span class="n">04</span><h3>Serah terima</h3><p>Kamu menerima APK / installer beserta panduan pemakaian, lalu masa support bug berjalan 30 hari.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="standar" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Standar pengerjaan</h2>
+      <p>Aturan main yang sama untuk setiap proyek, supaya ekspektasi kedua pihak jelas sejak awal.</p>
+    </div>
+    <div class="std">
+      <article><div class="big">2×</div><h3>Revisi minor</h3><p>Dua kali revisi minor di dalam scope yang disepakati. Fitur baru di luar scope dihitung sebagai pekerjaan baru.</p></article>
+      <article><div class="big">30 hari</div><h3>Support bug</h3><p>Perbaikan bug sesuai spesifikasi selama 30 hari setelah serah terima, tanpa biaya tambahan.</p></article>
+      <article><div class="big">Chat</div><h3>Tanpa on-cam</h3><p>Seluruh komunikasi tertulis lewat chat. Tidak ada meeting video dan tidak ada kewajiban tampil di kamera.</p></article>
+      <article><h3>Yang kamu terima</h3><p>APK / exe / installer siap pakai beserta panduan. Source code tidak otomatis termasuk — tersedia sebagai paket terpisah setelah pelunasan bila disepakati di awal.</p></article>
+      <article><h3>Deployment</h3><p>Build dan panduan deployment dari saya. Akun serta biaya Play Store, server, domain, dan layanan pihak ketiga dari klien; tidak ada janji approval platform.</p></article>
+      <article><h3>Batasan saat ini</h3><p>Fokus Android dan desktop Windows — iOS belum diambil. Payment gateway tidak dijanjikan aktif penuh sebelum status produksinya dicek.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="brief" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Susun brief proyekmu</h2>
+      <p>Isi singkat saja — teksnya tersusun otomatis, lalu kirim lewat WhatsApp atau salin untuk ditempel di Fastwork.</p>
+    </div>
+    <div class="brief">
+      <div class="panel">
+        <h3>Kebutuhanmu</h3>
+        <p class="sub">Belum harus lengkap. Yang penting gambaran besarnya dulu.</p>
+        <label for="f-jenis">Jenis aplikasi</label>
+        <select id="f-jenis">
+          <option>Aplikasi Android native</option>
+          <option>Aplikasi desktop Windows</option>
+          <option>Kasir POS UMKM</option>
+          <option>Tool live streaming</option>
+          <option>Android + desktop (sepasang)</option>
+          <option>Lainnya / belum yakin</option>
+        </select>
+        <label for="f-usaha">Untuk usaha / keperluan apa?</label>
+        <input type="text" id="f-usaha" placeholder="Contoh: warung kopi, toko kelontong, live TikTok">
+        <label for="f-fitur">Fitur wajib</label>
+        <textarea id="f-fitur" placeholder="Contoh: login karyawan, stok barang, cetak struk, laporan harian"></textarea>
+        <label for="f-target">Target waktu</label>
+        <select id="f-target">
+          <option>Fleksibel, yang penting rapi</option>
+          <option>Secepatnya</option>
+          <option>Sekitar 1–2 minggu</option>
+          <option>Sekitar 1 bulan</option>
+          <option>Belum ditentukan</option>
+        </select>
+      </div>
+      <div class="panel">
+        <h3>Teks brief</h3>
+        <p class="sub">Terbarui otomatis mengikuti isianmu.</p>
+        <div class="out" id="briefOut" aria-live="polite"></div>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn primary" id="waBtn" href="#" target="_blank" rel="noopener">Kirim via WhatsApp</a>
+          <button class="btn" type="button" id="copyBtn">Salin teks</button>
+        </div>
+        <p class="note">Harga dan jadwal dibahas setelah scope jelas — tidak ada angka yang dikunci sebelum kebutuhanmu terbaca.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Sering ditanyakan</h2></div>
+    <details><summary>Bisa meeting video dulu?</summary>
+      <p>Tidak. Semua komunikasi lewat chat tertulis — brief, progres, revisi, sampai serah terima. Justru dengan tertulis, semua kesepakatan tercatat rapi dan bisa dicek ulang kapan pun.</p></details>
+    <details><summary>Apakah dapat source code?</summary>
+      <p>Standarnya kamu menerima APK / installer siap pakai beserta panduan. Source code adalah paket terpisah yang bisa disepakati di awal dan diserahkan setelah pelunasan.</p></details>
+    <details><summary>Bisa aplikasi iOS?</summary>
+      <p>Belum. Saat ini fokusnya Android native dan desktop Windows supaya kualitas dan support-nya terjaga.</p></details>
+    <details><summary>Bagaimana kalau ada bug setelah serah terima?</summary>
+      <p>Bug yang sesuai spesifikasi awal diperbaiki gratis selama 30 hari setelah serah terima. Laporkan lewat chat beserta langkah memunculkannya, lalu akan ditangani.</p></details>
+    <details><summary>Bisa dibantu naik ke Play Store / server?</summary>
+      <p>Build dan panduan deployment saya siapkan. Akun Play Store, server, domain, dan biaya pihak ketiga memakai akunmu sendiri, dan persetujuan platform tetap keputusan platform tersebut.</p></details>
+    <details><summary>Di mana bisa order resmi?</summary>
+      <p>Lewat Fastwork dengan username <strong>duha26</strong>, atau langsung chat WhatsApp dari halaman ini untuk diskusi kebutuhan dulu.</p></details>
+  </div>
+</section>
+
+<section id="kontak" style="padding-top:6px">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Punya ide aplikasi untuk usahamu?</h2>
+      <p>Ceritakan lewat chat — dibaca dan dibalas tertulis. Sebutkan jenis aplikasi dan fitur wajibnya, sisanya kita rapikan bareng.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://wa.me/6281932704951?text=Halo%20Duha%2FDWDA%2C%20saya%20mau%20diskusi%20pembuatan%20aplikasi." target="_blank" rel="noopener">Chat WhatsApp</a>
+        <a class="btn" href="https://fastwork.id/user/duha26" target="_blank" rel="noopener">Fastwork · duha26</a>
+        <a class="btn" href="https://github.com/asdania77-oss" target="_blank" rel="noopener">GitHub · asdania77-oss</a>
+        <a class="btn" href="https://www.tiktok.com/@scooby_doo.26" target="_blank" rel="noopener">TikTok · @scooby_doo.26</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--ink)">Duha / DWDA</strong> — Lombok Timur, Indonesia</span>
+    <div class="foot-links">
+      <a href="#layanan">Layanan</a><a href="#proyek">Proyek</a><a href="#brief">Brief</a>
+      <a href="https://www.tiktok.com/@scooby_doo.26" target="_blank" rel="noopener">TikTok @scooby_doo.26</a><a href="#atas">Ke atas ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Teks brief tersalin</div>
+
+<script>
+// Saring proyek
+var filterBtns = document.querySelectorAll('.filters button');
+var projects = document.querySelectorAll('.proj');
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    var f = btn.getAttribute('data-filter');
+    projects.forEach(function(p){
+      var cats = (p.getAttribute('data-cat') || '').split(' ');
+      p.hidden = !(f === 'semua' || cats.indexOf(f) !== -1);
+    });
+  });
+});
+
+// Penyusun brief
+var jenis = document.getElementById('f-jenis');
+var usaha = document.getElementById('f-usaha');
+var fitur = document.getElementById('f-fitur');
+var target = document.getElementById('f-target');
+var out = document.getElementById('briefOut');
+var waBtn = document.getElementById('waBtn');
+
+function briefText(){
+  var lines = ['Halo Duha/DWDA, saya mau diskusi pembuatan aplikasi.', ''];
+  lines.push('Jenis: ' + jenis.value);
+  lines.push('Untuk: ' + (usaha.value.trim() || '(belum diisi)'));
+  lines.push('Fitur wajib: ' + (fitur.value.trim() || '(belum diisi)'));
+  lines.push('Target waktu: ' + target.value);
+  lines.push('', 'Komunikasi chat tertulis saja ya. Terima kasih.');
+  return lines.join('\n');
+}
+function renderBrief(){
+  var t = briefText();
+  out.textContent = t;
+  waBtn.href = 'https://wa.me/6281932704951?text=' + encodeURIComponent(t);
+}
+[jenis, usaha, fitur, target].forEach(function(el){
+  el.addEventListener('input', renderBrief);
+  el.addEventListener('change', renderBrief);
+});
+renderBrief();
+
+// Salin teks
+var toast = document.getElementById('toast');
+document.getElementById('copyBtn').addEventListener('click', function(){
+  var t = briefText();
+  function done(){
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); done();
+  }
+});
+</script>
+</body>
+</html>
