@@ -789,21 +789,21 @@ function ghFallbackRepo(name, description, language, homepage, updated) {
   return { name: name, description: description, language: language, homepage: homepage || '', has_pages: false, html_url: 'https://github.com/' + GH_USER + '/' + name, updated_at: updated, pushed_at: updated, archived: false, fork: false };
 }
 var GH_FALLBACK_REPOS = [
-  ghFallbackRepo('scooby-wallet', 'Dompet digital Android: catat pemasukan, pengeluaran, anggaran, dan laporan keuangan pribadi.', 'Kotlin', 'https://asdania77-oss.github.io/scooby-wallet/', '2026-12-24T00:00:00Z'),
-  ghFallbackRepo('scooby-edit-web', 'Editor berbasis web dari Duha / DWDA.', 'HTML', 'https://asdania77-oss.github.io/scooby-edit-web/', '2026-12-23T00:00:00Z'),
-  ghFallbackRepo('tiktok-live-tool', 'Tool live streaming TikTok: overlay, alert, dan interaksi penonton secara real-time.', 'HTML', '', '2026-12-22T00:00:00Z'),
-  ghFallbackRepo('scooby-notes', 'Aplikasi catatan Android dari Duha / DWDA.', 'Kotlin', '', '2026-12-22T00:00:00Z'),
-  ghFallbackRepo('scooby-leads', 'Aplikasi Android untuk mengelola leads dan calon pelanggan.', 'Kotlin', '', '2026-12-21T00:00:00Z'),
-  ghFallbackRepo('scooby-launcher', 'Launcher Android dari Duha / DWDA.', 'Kotlin', '', '2026-12-20T00:00:00Z'),
-  ghFallbackRepo('qibla-finder', 'Penunjuk arah kiblat berbasis web dengan kompas dan lokasi perangkat.', 'JavaScript', '', '2026-12-19T00:00:00Z'),
-  ghFallbackRepo('calculator-app', 'Aplikasi kalkulator Android dengan riwayat perhitungan.', 'Java', '', '2026-12-18T00:00:00Z'),
-  ghFallbackRepo('game-catur', 'Game catur berbasis web yang bisa dimainkan langsung di browser.', 'HTML', '', '2026-12-17T00:00:00Z'),
-  ghFallbackRepo('duha-qr-scanner', 'Pemindai dan pembuat kode QR untuk Android.', 'Kotlin', '', '2026-12-16T00:00:00Z'),
-  ghFallbackRepo('scooby-ai-chat', 'Aplikasi chat AI Android dengan antarmuka percakapan modern.', 'Kotlin', '', '2026-12-15T00:00:00Z'),
-  ghFallbackRepo('scooby-ai', 'Asisten AI Android dari Duha / DWDA.', 'Kotlin', '', '2026-12-14T00:00:00Z'),
-  ghFallbackRepo('duha-music', 'Pemutar musik berbasis web dari Duha / DWDA.', 'HTML', '', '2026-12-13T00:00:00Z'),
-  ghFallbackRepo('scooby-translate', 'Aplikasi penerjemah bahasa untuk Android.', 'Kotlin', '', '2026-12-12T00:00:00Z'),
-  ghFallbackRepo('scooby-video-downloader', 'Aplikasi Android untuk mengunduh video.', 'Kotlin', '', '2026-12-11T00:00:00Z')
+  ghFallbackRepo('rossa-laundry', 'Website laundry dengan form order online, status order, login dan panel admin.', 'HTML', 'https://asdania77-oss.github.io/rossa-laundry/', '2026-12-25T00:00:00Z'),
+  ghFallbackRepo('berdua-coffe', 'Website coffee shop dengan menu, promo, dan pemesanan online.', 'HTML', 'https://asdania77-oss.github.io/berdua-coffe/', '2026-12-25T00:00:00Z'),
+  ghFallbackRepo('happy-foot-massage', 'Website pijat refleksi dengan daftar layanan, promo, dan pemesanan online.', 'HTML', 'https://asdania77-oss.github.io/happy-foot-massage/', '2026-12-25T00:00:00Z'),
+  ghFallbackRepo('scooby-leads', 'Aplikasi Android untuk mengelola leads dan calon pelanggan.', 'Kotlin', '', '2026-12-25T00:00:00Z'),
+  ghFallbackRepo('scooby-store', 'Store SCOOBY: katalog aplikasi Android Duha / DWDA.', 'HTML', 'https://asdania77-oss.github.io/scooby-store/', '2026-12-25T00:00:00Z'),
+  ghFallbackRepo('pasar-gelap', 'Aplikasi Android dari Duha / DWDA.', 'PLpgSQL', '', '2026-12-25T00:00:00Z'),
+  ghFallbackRepo('scooby-notes', 'Aplikasi catatan Android dari Duha / DWDA.', '', '', '2026-12-24T00:00:00Z'),
+  ghFallbackRepo('scooby-equalizer', 'Aplikasi equalizer audio Android.', 'Kotlin', '', '2026-12-24T00:00:00Z'),
+  ghFallbackRepo('scooby-edit-web', 'SCOOBY Edit versi web: editor video di browser.', 'HTML', 'https://asdania77-oss.github.io/scooby-edit-web/', '2026-12-24T00:00:00Z'),
+  ghFallbackRepo('scooby-launcher', 'Launcher Android dari Duha / DWDA.', 'Kotlin', '', '2026-12-24T00:00:00Z'),
+  ghFallbackRepo('scooby-edit', 'Aplikasi edit video Android.', 'Kotlin', '', '2026-12-24T00:00:00Z'),
+  ghFallbackRepo('rust-browser-android', 'Browser Android berbasis Rust.', 'Kotlin', '', '2026-12-24T00:00:00Z'),
+  ghFallbackRepo('screen-mirror', 'Aplikasi screen mirroring Android.', 'Kotlin', '', '2026-12-23T00:00:00Z'),
+  ghFallbackRepo('memew-live', 'Aplikasi live streaming Android.', 'Kotlin', '', '2026-12-23T00:00:00Z'),
+  ghFallbackRepo('project', 'Proyek Rust dari Duha / DWDA.', 'Rust', '', '2026-12-22T00:00:00Z')
 ];
 var GH_CACHE_KEY = 'dwda_gh_repos_v1';
 function ghSaveCache(repos) {
