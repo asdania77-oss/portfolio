@@ -784,6 +784,46 @@ function ghMessage(title, body, showRetry) {
   ghApplyFilter();
 }
 
+/* Cadangan statis: tampil bila API GitHub gagal dan belum ada cache. */
+function ghFallbackRepo(name, description, language, homepage, updated) {
+  return { name: name, description: description, language: language, homepage: homepage || '', has_pages: false, html_url: 'https://github.com/' + GH_USER + '/' + name, updated_at: updated, pushed_at: updated, archived: false, fork: false };
+}
+var GH_FALLBACK_REPOS = [
+  ghFallbackRepo('scooby-wallet', 'Dompet digital Android: catat pemasukan, pengeluaran, anggaran, dan laporan keuangan pribadi.', 'Kotlin', 'https://asdania77-oss.github.io/scooby-wallet/', '2026-12-24T00:00:00Z'),
+  ghFallbackRepo('scooby-edit-web', 'Editor berbasis web dari Duha / DWDA.', 'HTML', 'https://asdania77-oss.github.io/scooby-edit-web/', '2026-12-23T00:00:00Z'),
+  ghFallbackRepo('tiktok-live-tool', 'Tool live streaming TikTok: overlay, alert, dan interaksi penonton secara real-time.', 'HTML', '', '2026-12-22T00:00:00Z'),
+  ghFallbackRepo('scooby-notes', 'Aplikasi catatan Android dari Duha / DWDA.', 'Kotlin', '', '2026-12-22T00:00:00Z'),
+  ghFallbackRepo('scooby-leads', 'Aplikasi Android untuk mengelola leads dan calon pelanggan.', 'Kotlin', '', '2026-12-21T00:00:00Z'),
+  ghFallbackRepo('scooby-launcher', 'Launcher Android dari Duha / DWDA.', 'Kotlin', '', '2026-12-20T00:00:00Z'),
+  ghFallbackRepo('qibla-finder', 'Penunjuk arah kiblat berbasis web dengan kompas dan lokasi perangkat.', 'JavaScript', '', '2026-12-19T00:00:00Z'),
+  ghFallbackRepo('calculator-app', 'Aplikasi kalkulator Android dengan riwayat perhitungan.', 'Java', '', '2026-12-18T00:00:00Z'),
+  ghFallbackRepo('game-catur', 'Game catur berbasis web yang bisa dimainkan langsung di browser.', 'HTML', '', '2026-12-17T00:00:00Z'),
+  ghFallbackRepo('duha-qr-scanner', 'Pemindai dan pembuat kode QR untuk Android.', 'Kotlin', '', '2026-12-16T00:00:00Z'),
+  ghFallbackRepo('scooby-ai-chat', 'Aplikasi chat AI Android dengan antarmuka percakapan modern.', 'Kotlin', '', '2026-12-15T00:00:00Z'),
+  ghFallbackRepo('scooby-ai', 'Asisten AI Android dari Duha / DWDA.', 'Kotlin', '', '2026-12-14T00:00:00Z'),
+  ghFallbackRepo('duha-music', 'Pemutar musik berbasis web dari Duha / DWDA.', 'HTML', '', '2026-12-13T00:00:00Z'),
+  ghFallbackRepo('scooby-translate', 'Aplikasi penerjemah bahasa untuk Android.', 'Kotlin', '', '2026-12-12T00:00:00Z'),
+  ghFallbackRepo('scooby-video-downloader', 'Aplikasi Android untuk mengunduh video.', 'Kotlin', '', '2026-12-11T00:00:00Z')
+];
+var GH_CACHE_KEY = 'dwda_gh_repos_v1';
+function ghSaveCache(repos) {
+  try { localStorage.setItem(GH_CACHE_KEY, JSON.stringify(repos)); } catch (e) {}
+}
+function ghReadCache() {
+  try {
+    var data = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || '[]');
+    return Array.isArray(data) ? data.filter(function (r) { return r && r.name && r.name !== 'portfolio'; }) : [];
+  } catch (e) { return []; }
+}
+function ghShowFallback() {
+  var cached = ghReadCache();
+  var repos = cached.length ? cached : GH_FALLBACK_REPOS;
+  ghGrid.innerHTML = '';
+  repos.forEach(function (repo) { ghGrid.appendChild(ghCard(repo)); });
+  ghApplyFilter();
+  ghStatus.textContent = 'GitHub sedang tidak bisa dihubungi - menampilkan data terakhir' + (cached.length ? '' : ' (daftar cadangan)') + ' | ' + repos.length + ' proyek. Tekan Perbarui untuk mencoba lagi.';
+}
+
 function ghCard(repo) {
   var cats = [];
   var website = '';
@@ -867,7 +907,7 @@ function ghLoad() {
   var dot = ghEl('span', 'live-dot'); dot.setAttribute('aria-hidden', 'true');
   ghStatus.appendChild(dot);
   ghStatus.appendChild(document.createTextNode('Mengambil daftar proyek terbaru dari GitHub…'));
-  ghSkeleton();
+  if (!ghGrid.querySelector('.proj')) ghSkeleton();
 
   fetch('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=updated',
     { headers: { 'Accept': 'application/vnd.github+json' }, cache: 'no-store' })
@@ -892,6 +932,7 @@ function ghLoad() {
         return { repo: repo, card: card };
       });
       ghApplyFilter();
+      ghSaveCache(list);
       var now = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit' }).format(new Date());
       ghStatus.innerHTML = '';
       var d2 = ghEl('span', 'live-dot'); d2.setAttribute('aria-hidden', 'true');
@@ -903,8 +944,7 @@ function ghLoad() {
     })
     .catch(function () {
       ghStatus.textContent = 'Daftar proyek belum bisa diambil dari GitHub.';
-      ghMessage('GitHub sedang tidak bisa dihubungi',
-        'Daftar proyek terbaru belum bisa dimuat (koneksi atau batas API GitHub). Supaya tidak menampilkan proyek lama yang mungkin sudah terhapus, daftarnya dikosongkan dulu — lihat langsung di GitHub atau coba lagi sebentar lagi.', true);
+      ghShowFallback();
     })
     .then(function () {
       ghLoading = false;
