@@ -481,7 +481,7 @@ section[id],header[id]{scroll-margin-top:84px}
 </section>
 
 <section id="harga">
-  <div class="wrap reveal">
+  <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Harga Jasa</div>
       <h2>Harga transparan, mulai dari Rp250.000</h2>
@@ -978,7 +978,7 @@ onScroll();
 var track = document.getElementById('marqueeTrack');
 track.innerHTML += track.innerHTML; // duplikat untuk loop mulus
 
-var revealEls = document.querySelectorAll('.sec-head, .svc article, .proj, .steps li, .std article, .panel, details, .contact');
+var revealEls = document.querySelectorAll('.sec-head, .price-card, .svc article, .proj, .steps li, .std article, .panel, details, .contact');
 var rvKinds = ['up', 'left', 'right', 'zoom', 'flip'];
 revealEls.forEach(function(el, i){
   el.classList.add('reveal');
